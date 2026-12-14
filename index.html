@@ -91,6 +91,8 @@ section{padding-block:clamp(64px,9vw,128px)}
 .hs{color:var(--grey)}
 .nm{font:400 19px/1.25 var(--f-disp);letter-spacing:-.005em;overflow-wrap:anywhere}
 .pr{font-variant-numeric:tabular-nums;font-size:14.5px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:auto}
+.pr .am,.pr s,.pr .sz{flex:0 0 auto;white-space:nowrap}
+.pr{column-gap:10px;row-gap:2px}
 .sz::before{content:"· "}
 .ship{color:var(--grey);font-size:11.5px;line-height:1.35}
 @media (max-width:720px){.pr{row-gap:2px}.sz{flex-basis:100%;white-space:nowrap}.sz::before{content:none}}
@@ -310,7 +312,7 @@ let lang='en',cat='All',shown=16,bag={};
 try{lang=localStorage.getItem('misc-lang')||'en';bag=JSON.parse(localStorage.getItem('misc-bag-v3')||'{}')}catch(e){}
 const $=s=>document.querySelector(s),t=k=>T[lang][k]??T.en[k]??k;
 const nf=n=>n.toLocaleString(lang==='ar'?'ar-EG':'en-US');
-const money=n=>lang==='ar'?`${nf(n)} ${t('egp')}`:`EGP ${nf(n)}`;
+const money=n=>`<span class="am">${lang==='ar'?`${nf(n)} ${t('egp')}`:`EGP ${nf(n)}`}</span>`;
 const pn=p=>lang==='ar'&&/[؀-ۿ]/.test(p.na)?p.na:p.n;
 const img=(p,j,cls)=>`<img class="${cls}${p.full[j]?' full':''}" src="${p.imgs[j]}" alt="${j===0?pn(p):''}" loading="lazy">`;
 function frame(p){const two=p.imgs.length>1;return `<div class="frame${two?' two':''}">${p.o?'':`<span class="badge cap out">${t('sold')}</span>`}${img(p,0,'a')}${two?img(p,1,'b'):''}</div>`}
