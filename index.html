@@ -195,7 +195,7 @@ footer a{text-decoration:none}
 .btn.wa{border:1px solid var(--brass);color:var(--ink);background:var(--paper);width:100%;gap:10px}
 .btn.wa:hover{background:var(--brass);color:#fff}
 .btn.wa svg{width:17px;height:17px;flex:none}
-@media (max-width:899px){.act{position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:1px solid var(--brass);padding:12px 0 14px;margin-top:6px}}
+@media (max-width:899px){.act{position:sticky;bottom:0;z-index:2;background:var(--paper);border-top:1px solid var(--brass);box-shadow:0 -10px 18px rgba(27,29,24,.06);padding:12px 0 14px;margin-top:6px}}
 .close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;background:var(--paper);z-index:3}
 @media (max-width:899px){.pd{grid-template-columns:1fr}.gal{padding:0}.thumbs{padding:0 16px}.pin{padding:24px 20px 40px}}
 .toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:14px 22px;font-size:14px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
@@ -347,7 +347,7 @@ function render(){
 function save(){try{localStorage.setItem('misc-bag-v3',JSON.stringify(bag));localStorage.setItem('misc-lang',lang)}catch(e){}}
 function bagR(){const ids=Object.keys(bag).filter(i=>bag[i]>0&&PRODUCTS[i]);$('#bagCount').textContent=nf(ids.reduce((s,i)=>s+bag[i],0));
  $('#bagBody').innerHTML=ids.length?ids.map(i=>{const p=PRODUCTS[i];return `<div class="ln">${frame(p)}<div><div class="cap hs">${p.b||''}</div><div class="nm" style="font-size:17px">${pn(p)}</div><div class="q"><button type="button" data-dec="${i}" aria-label="Less">−</button><span>${nf(bag[i])}</span><button type="button" data-inc="${i}" aria-label="More">+</button></div></div><div class="pr">${money(p.p*bag[i])}</div></div>`}).join(''):`<p class="note" style="padding:26px 0">${t('bagEmpty')}</p>`;
- $('#bagTotal').textContent=money(ids.reduce((s,i)=>s+PRODUCTS[i].p*bag[i],0));
+ $('#bagTotal').innerHTML=money(ids.reduce((s,i)=>s+PRODUCTS[i].p*bag[i],0));
  const wb=$('#waBtn');if(wb)wb.setAttribute('href',ids.length?waHref():'https://wa.me/201112402221')}
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
 function open_(el){$('#scrim').classList.add('on');el.classList.add('on');el.setAttribute('aria-hidden','false')}
